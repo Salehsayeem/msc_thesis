@@ -1,0 +1,7 @@
+{
+  "name": "pms5003",
+  "title": "Plantower PMS5003 (simulated)",
+  "description": "Emits real 32-byte Plantower UART frames at 9600 baud with valid checksums every 1 s. SET low = sleep (frame stop). Synthetic diurnal PM values; binary format per Plantower 2016 manual V2.3.",
+  "author": "thesis-wokwi-sim",
+  "pins": ["VCC", "GND", "SET", "RX", "TX"]
+}

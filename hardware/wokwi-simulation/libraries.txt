@@ -1,0 +1,5 @@
+RTClib
+PubSubClient
+Adafruit Unified Sensor
+Adafruit BME280 Library
+Adafruit SHT4x Library

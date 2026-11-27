@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "author": "Saleh — AQ node simulation",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-custom-chip", "id": "pms1", "source": "pms5003.chip.json", "top": -260, "left": 100, "attrs": {} },
+    { "type": "wokwi-ds1307", "id": "rtc1", "top": -140, "left": 380, "attrs": {} },
+    { "type": "wokwi-microsd-card", "id": "sd1", "top": -140, "left": 600, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "r1", "top": 120, "left": 500, "attrs": { "value": "100000" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 120, "left": 590, "attrs": { "value": "33000" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "green", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "green", [] ],
+
+    [ "pms1:VCC", "esp:5V", "red", [] ],
+    [ "pms1:GND", "esp:GND.1", "black", [] ],
+    [ "pms1:TX", "esp:16", "gold", [ "v" ] ],
+    [ "esp:17", "pms1:RX", "orange", [ "v" ] ],
+    [ "esp:27", "pms1:SET", "cyan", [ "v" ] ],
+
+    [ "rtc1:VCC", "esp:3V3", "red", [] ],
+    [ "rtc1:GND", "esp:GND.1", "black", [] ],
+    [ "rtc1:SDA", "esp:21", "violet", [ "v" ] ],
+    [ "rtc1:SCL", "esp:22", "violet", [ "v" ] ],
+
+    [ "sd1:VCC", "esp:5V", "red", [] ],
+    [ "sd1:GND", "esp:GND.2", "black", [] ],
+    [ "sd1:CS", "esp:5", "green", [ "v" ] ],
+    [ "sd1:SCK", "esp:18", "blue", [ "v" ] ],
+    [ "sd1:MOSI", "esp:23", "blue", [ "v" ] ],
+    [ "sd1:MISO", "esp:19", "blue", [ "v" ] ],
+
+    [ "esp:5V", "r1:1", "red", [] ],
+    [ "r1:2", "r2:2", "gray", [] ],
+    [ "r2:1", "esp:GND.3", "black", [] ],
+    [ "r1:2", "esp:34", "lime", [ "v" ] ]
+  ]
+}

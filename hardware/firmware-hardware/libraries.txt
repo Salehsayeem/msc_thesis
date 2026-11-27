@@ -1,0 +1,19 @@
+# Firmware dependencies — install via Arduino IDE Library Manager
+# (versions are minimums known to expose the APIs used; newer OK)
+
+Adafruit BME280 Library            (Adafruit)         # forced-mode sampling
+Adafruit Unified Sensor            (Adafruit)         # required by BME280 + SHT4x
+Adafruit SHT4x Library             (Adafruit)         # SHT41, high precision
+RTClib                             (Adafruit)         # DS3231
+PubSubClient                       (Nick O'Leary)     # MQTT QoS 1
+SparkFun EN* Indoor Air Quality Sensor Library  (SparkFun)  # ENS160 @ 0x53
+# ^ Library Manager name: "SparkFun Indoor Air Quality Sensor - EN*" family;
+#   this firmware used the SparkFun_ENS160 class (chosen over DFRobot_ENS160).
+
+# Built-in / no install needed:
+#   WiFi, Wire, SPI, SD, HardwareSerial  (ESP32 Arduino core 2.x or 3.x)
+#   esp_system (esp_reset_reason)        (ESP32 core)
+#
+# Deliberately NOT used: Sensirion SPS30 Arduino library — the SPS30
+# UART driver here is written from scratch (sensors_sps30.cpp) per thesis
+# requirement; keep it that way or the TODO-VERIFY comments lose meaning.
